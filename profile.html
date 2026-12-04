@@ -15,7 +15,7 @@
     <link rel="icon" type="image/png" sizes="48x48" href="./favicon-48.png" />
     <link rel="icon" href="./favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
-    <link rel="stylesheet" href="./static/css/professional.css?v=20261028" />
+    <link rel="stylesheet" href="./static/css/professional.css?v=20261204" />
     <meta property="og:type" content="profile" />
     <meta property="og:locale" content="en_NZ" />
     <meta property="og:title" content="Pierre-Henry Soria | Wellington Software Engineer &amp; Consultant" />
@@ -43,9 +43,14 @@
           "url": "https://www.pierrehenry.be/profile.html",
           "name": "Professional profile of Pierre-Henry Soria",
           "description": "Wellington-based senior software engineer and technical consultant for software architecture, product engineering and production AI.",
-          "dateModified": "2026-11-19",
+          "dateModified": "2026-12-04",
           "isPartOf": { "@id": "https://www.pierrehenry.be/#website" },
           "mainEntity": { "@id": "https://www.pierrehenry.be/#person" },
+          "encoding": {
+            "@type": "MediaObject",
+            "encodingFormat": "application/pdf",
+            "contentUrl": "https://www.pierrehenry.be/static/pdf/pierre-henry-soria-professional-profile.pdf"
+          },
           "inLanguage": "en-NZ"
         },
         {
@@ -145,7 +150,7 @@
         </div>
     </header>
 
-    <main id="main-content" class="editorial-profile">
+    <main id="main-content" tabindex="-1" class="editorial-profile">
         <header class="profile-intro page-width">
             <p class="breadcrumb"><a href="./index.html">Home</a> <span aria-hidden="true">/</span> Professional profile</p>
             <div class="profile-intro-grid">
@@ -166,10 +171,11 @@
                     <p class="eyebrow">Production AI · Agent orchestration · Consequential workflows</p>
                     <h1>Pierre-Henry Soria</h1>
                     <p class="profile-title">AI consultant, senior software engineer and technical problem solver</p>
+                    <p><a class="button button-primary" href="./static/pdf/pierre-henry-soria-professional-profile.pdf" download>Download professional profile (PDF)</a></p>
                     <p class="profile-deck">I question assumptions, explore alternative ways to solve difficult technical problems and build AI systems with clear boundaries, evidence and evaluation.</p>
                     <p class="profile-summary">I take the work from product problem through architecture, implementation and production operation. Fourteen years across health technology, regulated financial services, food tech and enterprise SaaS underpin the judgement behind the AI system.</p>
                     <div class="button-row">
-                        <a class="button button-primary" href="./work-with-me.html">Discuss a production AI problem</a>
+                        <a class="button button-secondary" href="./work-with-me.html">Discuss a production AI problem</a>
                         <a class="button button-secondary" href="#evidence">Inspect the evidence</a>
                     </div>
                 </div>

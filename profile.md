@@ -1,5 +1,7 @@
 # Pierre-Henry Soria
 
+[Download professional profile (PDF)](https://www.pierrehenry.be/static/pdf/pierre-henry-soria-professional-profile.pdf)
+
 Pierre-Henry Soria is a Wellington-based senior software engineer and software engineering consultant with 14 years of experience. As an AI consultant and hands-on technical problem solver, he helps businesses question assumptions, explore alternative approaches to difficult problems, build reliable software products and reduce delivery risk. His practice spans software architecture, full-stack and backend development, cloud infrastructure, technical leadership and AI product engineering, including permission-scoped agents, retrieval systems, evaluation and human review.
 
 Based in Wellington, New Zealand. Available for freelance software engineering, consulting, contract work and selected permanent senior roles across New Zealand, Australia and remote teams.
