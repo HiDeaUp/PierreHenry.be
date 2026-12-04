@@ -2274,8 +2274,7 @@ nav a {
         overflow-x: auto;
     }
 
-    .section-intro .text-link,
-    .service-layout .text-link {
+    .text-link {
         overflow-wrap: anywhere;
         white-space: normal;
     }
