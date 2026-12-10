@@ -39,3 +39,9 @@ I also share engineering knowledge through my [technical blog](https://blog.pier
 ## Work with me
 
 For freelance software engineering, consulting, technical leadership or AI integration work, see [my consulting services](https://www.pierrehenry.be/work-with-me.html) or [get in touch](mailto:pierre@pierrehenry.dev).
+
+## Professional downloads
+
+Edit the two HTML sources in [tools/professional-pdfs](./tools/professional-pdfs/). The print stylesheet uses the site's colours and typography, and both sources use the existing portrait. The downloads are two A4 pages each.
+
+Regenerate both PDFs with `bash tools/professional-pdfs/render.sh`. The script uses Chrome and Python 3. Set `CHROME_BIN` if Chrome or Chromium is installed outside the default macOS path. Review both pages of each PDF before committing the sources and regenerated downloads in `static/pdf/`.

@@ -765,6 +765,10 @@ nav a {
     gap: 1rem;
 }
 
+.mission-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .role-layout > div {
     padding: clamp(1.5rem, 3vw, 2rem);
     border-top: 3px solid var(--accent);
@@ -2270,8 +2274,7 @@ nav a {
         overflow-x: auto;
     }
 
-    .section-intro .text-link,
-    .service-layout .text-link {
+    .text-link {
         overflow-wrap: anywhere;
         white-space: normal;
     }
