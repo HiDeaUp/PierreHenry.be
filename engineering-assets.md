@@ -56,7 +56,7 @@ This is a curated evidence page. The complete historical archive remains availab
 
 ## Decision-to-Delivery Method
 
-1. **Define:** establish the user or business outcome, constraints and useful success criteria.
+1. **Understand:** clarify the user or business outcome, constraints and useful success criteria.
 2. **Decide:** evaluate the evidence, architecture options, data and permission boundaries, risks and trade-offs.
 3. **Deliver:** implement and test the agreed scope, or provide a documented decision and action plan for advisory work.
 4. **Prove:** verify against agreed acceptance criteria, document remaining risks and hand over decisions and deliverables.
