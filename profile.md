@@ -47,7 +47,7 @@ Also relevant:
 
 Pierre-Henry helps product teams when an important technical decision, difficult integration, unreliable production system or AI feature needs experienced judgement and hands-on ownership. The same working method applies across sectors:
 
-1. **Define:** establish the important outcome, who is affected and how success will be assessed.
+1. **Understand:** clarify the important outcome, who is affected and how success will be assessed.
 2. **Decide:** review evidence, technical options, trade-offs and risks before committing.
 3. **Deliver:** implement the agreed scope, or conclude with a written plan when the work is advisory.
 4. **Prove:** verify against agreed criteria, document remaining risks and hand over.
@@ -56,7 +56,7 @@ Pierre-Henry helps product teams when an important technical decision, difficult
 
 - **Production Risk & Delivery Sprint:** five business days, up to 15 hours. A focused review of one engineering problem, ending with written priorities, a technical plan and a handover. A bounded prototype may be included if agreed.
 - **Scoped Engineering Delivery:** a defined product build, integration, reliability improvement, modernisation or AI capability, with agreed outputs, acceptance criteria and fee.
-- **Embedded Senior Engineering Partner:** agreed senior technical capacity for architecture, hands-on delivery and leadership over a defined period.
+- **Embedded Engineering & Fractional Technical Leadership:** agreed senior technical capacity for architecture, hands-on delivery and leadership over a defined period.
 
 Early-stage product work and AI automation can fall within scoped or embedded engagements. Selected permanent senior roles, speaking and technical education remain available separately. Scope, fees, communication and deliverables are agreed before paid work. See https://www.pierrehenry.be/work-with-me.html.
 
