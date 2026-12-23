@@ -71,3 +71,15 @@ NatureTech is an area of interest, including conservation, biodiversity, wildlif
 
 - [Profil francophone pour la France et la Belgique](https://www.pierrehenry.be/developpeur-web-mobile.html): 14 ans d’expérience en ingénierie logicielle, architecture, produits et IA; échanges possibles sur des collaborations à distance depuis la Nouvelle-Zélande, selon les conditions contractuelles applicables.
 - [Profil Malt](https://www.malt.fr/profile/pierrehenrysori): Profil fourni par Pierre-Henry Soria pour les contacts professionnels francophones.
+
+## Contract engineering and French resources
+
+- [Contract engineering in the Pacific](https://www.pierrehenry.be/contract-engineering.html): Remote and agreed onsite engagements, including travel terms.
+- [Production troubleshooting](https://www.pierrehenry.be/production-troubleshooting.html): Investigating application, database and infrastructure incidents.
+- [AWS and Terraform](https://www.pierrehenry.be/cloud-infrastructure.html): Cloud infrastructure and delivery.
+- [Engineering mentoring](https://www.pierrehenry.be/engineering-mentoring.html): Team training and practical code reviews.
+- [Ordering reliability case study](https://www.pierrehenry.be/case-ordering-reliability.html): Zambrero ordering systems.
+- [Healthcare platform case study](https://www.pierrehenry.be/case-cloud-healthcare.html): FIG Health architecture and delivery.
+- [Accueil en français](https://www.pierrehenry.be/index-fr.html): Services et expérience de Pierre-Henry Soria.
+- [Conseil en ingénierie](https://www.pierrehenry.be/conseil-ingenierie.html): Missions et conditions de travail.
+- [Projets publics](https://www.pierrehenry.be/projets-ingenierie.html): Projets et études de cas.

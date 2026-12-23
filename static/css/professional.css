@@ -1288,6 +1288,14 @@ nav a {
     padding-block: clamp(4rem, 8vw, 7rem);
 }
 
+.service-layout.bilingual-content {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.bilingual-content > article {
+    max-width: 760px;
+}
+
 .service-layout h2 {
     margin-top: 3.5rem;
     font-size: clamp(1.75rem, 3vw, 2.5rem);

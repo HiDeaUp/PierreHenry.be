@@ -3,6 +3,8 @@
 
     const form = document.getElementById("automationAssessment");
     if (!form) return;
+    const french = document.documentElement.lang.startsWith("fr") ? window.automationAssessmentFrench : null;
+    const translate = (value) => french?.[value] || value;
 
     const steps = Array.from(form.querySelectorAll("[data-step]"));
     const progress = Array.from(form.querySelectorAll("[data-progress]"));
@@ -32,7 +34,7 @@
         const invalid = fields.find((field) => !field.checkValidity());
         if (invalid) {
             invalid.reportValidity();
-            error.textContent = "Complete the highlighted field before continuing.";
+            error.textContent = translate("Complete the highlighted field before continuing.");
             error.hidden = false;
             return false;
         }
@@ -66,8 +68,8 @@
         const combined = `${data.process} ${data.steps} ${data.judgement} ${data.outcome}`.toLowerCase();
         const applications = text(data.applications).split(",").map((item) => item.trim()).filter(Boolean);
         const sensitive = data.sensitive;
-        const consequential = /approve|reject|diagnos|medical|clinical|legal|credit|fraud|payment|refund|hire|fire|eligib|safety|prescri/.test(combined) || sensitive.includes("health") || sensitive.includes("financial");
-        const unstructured = /email|document|pdf|message|text|classif|extract|summari|draft|research|triage|interpret/.test(combined);
+        const consequential = /approve|reject|diagnos|medical|clinical|legal|credit|fraud|payment|refund|hire|fire|eligib|safety|prescri|approuv|refus|médical|clinique|juridique|paiement|rembours|sécurité/.test(combined) || sensitive.includes("health") || sensitive.includes("financial");
+        const unstructured = /email|document|pdf|message|text|classif|extract|summari|draft|research|triage|interpret|courriel|texte|résum|brouillon|interprét/.test(combined);
         const repetitive = Number(data.frequency) >= 20;
         const integrationComplexity = applications.length >= 4 ? 2 : applications.length >= 2 ? 1 : 0;
         const sensitivePenalty = sensitive.filter((item) => item !== "none").length > 0 ? 8 : 0;
@@ -89,20 +91,20 @@
         const automatable = ["Input capture and validation", "Routine data lookup and movement", unstructured ? "Structured extraction and draft preparation" : "Rules-based routing and updates", "Logging, reminders and operational reporting"];
         const human = consequential ? ["Final consequential decisions", "Ambiguous or low-confidence cases", "Policy exceptions and failure recovery"] : ["Ambiguous exceptions", "Quality sampling during rollout", "Policy changes and unresolved failures"];
         const risks = [
-            applications.length ? `API access, permissions and rate limits for ${applications.join(", ")} must be verified.` : "The integration path still needs verification.",
+            applications.length ? (french ? french.integration(applications.join(", ")) : `API access, permissions and rate limits for ${applications.join(", ")} must be verified.`) : "The integration path still needs verification.",
             "Duplicate or partial runs could create inconsistent downstream state without idempotency and reconciliation.",
             unstructured ? "AI interpretation can be wrong or overconfident; outputs need schemas, thresholds and evidence." : "Input quality and undocumented rules may create incorrect routing."
         ];
-        if (sensitivePenalty) risks.unshift(`The workflow includes ${sensitive.filter((item) => item !== "none").join(", ")} information, requiring minimisation, access control and a defined retention policy.`);
+        if (sensitivePenalty) risks.unshift(french ? french.sensitive(sensitive.filter((item) => item !== "none").map(translate).join(", ")) : `The workflow includes ${sensitive.filter((item) => item !== "none").join(", ")} information, requiring minimisation, access control and a defined retention policy.`);
         return { applications, consequential, unstructured, automationPercentage, score, currentHours, recoveredHours, monthlyValue, complexity, potential, approach, automatable, human, risks };
     }
 
     function money(value) {
-        return new Intl.NumberFormat("en-NZ", { style: "currency", currency: "NZD", maximumFractionDigits: 0 }).format(value);
+        return new Intl.NumberFormat(french ? "fr-NZ" : "en-NZ", { style: "currency", currency: "NZD", maximumFractionDigits: 0 }).format(value);
     }
 
     function bullets(items) {
-        return `<ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
+        return `<ul>${items.map((item) => `<li>${escapeHtml(translate(item))}</li>`).join("")}</ul>`;
     }
 
     form.addEventListener("submit", (event) => {
@@ -115,8 +117,10 @@
         const valueCard = assessment.monthlyValue === null
             ? `<strong>Not calculated</strong><span>No cost supplied</span>`
             : `<strong>${money(assessment.monthlyValue)}</strong><span>potential monthly capacity value</span>`;
-        const subject = encodeURIComponent(`Automation Sprint request: ${text(data.process).slice(0, 70)}`);
-        const body = encodeURIComponent(`Hi Pierre-Henry,\n\nI completed the Automation Opportunity Assessment.\n\nBusiness: ${data.business}\nProcess: ${data.process}\nApplications: ${data.applications}\nCurrent effort: ${assessment.currentHours.toFixed(1)} hours/month\nPreliminary potential: ${assessment.potential} (${assessment.score}/100)\n\nI would like to discuss whether this is suitable for an Automation Sprint.`);
+        const subject = encodeURIComponent(`${french ? "Demande de mission d’automatisation" : "Automation Sprint request"}: ${text(data.process).slice(0, 70)}`);
+        const body = encodeURIComponent(french
+            ? `Bonjour Pierre-Henry,\n\nJ’ai rempli l’évaluation.\n\nEntreprise : ${data.business}\nProcessus : ${data.process}\nApplications : ${data.applications}\nEffort actuel : ${assessment.currentHours.toFixed(1)} heures/mois\nPotentiel indicatif : ${translate(assessment.potential)} (${assessment.score}/100)\n\nJe souhaite discuter de ce processus.`
+            : `Hi Pierre-Henry,\n\nI completed the Automation Opportunity Assessment.\n\nBusiness: ${data.business}\nProcess: ${data.process}\nApplications: ${data.applications}\nCurrent effort: ${assessment.currentHours.toFixed(1)} hours/month\nPreliminary potential: ${assessment.potential} (${assessment.score}/100)\n\nI would like to discuss whether this is suitable for an Automation Sprint.`);
         result.innerHTML = `
             <div class="result-heading">
                 <div><p class="eyebrow">Preliminary assessment</p><h2>${escapeHtml(assessment.potential)}</h2><p>This is a directional system assessment based only on your answers. Integration capabilities, business rules and data constraints still require discovery.</p></div>
@@ -139,6 +143,29 @@
                 <a class="button button-light" href="mailto:pierre@pierrehenry.dev?subject=${subject}&body=${body}">Request an Automation Sprint</a>
             </div>
             <p class="result-disclaimer">The recoverable percentage is a preliminary engineering heuristic, not guaranteed ROI. Financial value appears only when you supplied an hourly cost.</p>`;
+        if (french) {
+            const labels = {
+                "Preliminary assessment": "Évaluation préliminaire",
+                "This is a directional system assessment based only on your answers. Integration capabilities, business rules and data constraints still require discovery.": "Cette évaluation repose sur vos réponses. Les intégrations, les règles métier et les contraintes de données restent à vérifier.",
+                "automation potential": "potentiel d’automatisation", "current effort / month": "effort actuel / mois",
+                "potentially recoverable / month": "temps récupérable estimé / mois", "indicative complexity": "complexité indicative",
+                "Not calculated": "Non calculé", "No cost supplied": "Coût non fourni", "potential monthly capacity value": "valeur mensuelle potentielle",
+                "Likely approach": "Approche probable", "What could be automated": "Éléments automatisables",
+                "What should remain human": "Décisions humaines", "Risks to resolve": "Risques à examiner",
+                "Potential next step": "Prochaine étape possible", "Validate the workflow in an Opportunity Audit.": "Valider le processus par une évaluation.",
+                "Narrow the workflow before commissioning a build.": "Préciser le processus avant de lancer une réalisation.",
+                "Confirm the real process, API access, exception rate and acceptance criteria. If the evidence holds, define a fixed-price Automation Sprint.": "Vérifiez le processus, les accès API, les exceptions et les critères d’acceptation avant de définir une mission.",
+                "The current description suggests targeted assistance may create more value than end-to-end automation.": "Une assistance ciblée pourrait être plus utile qu’une automatisation complète.",
+                "Request an Automation Sprint": "Demander une mission",
+                "The recoverable percentage is a preliminary engineering heuristic, not guaranteed ROI. Financial value appears only when you supplied an hourly cost.": "Le pourcentage est une estimation préliminaire. La valeur financière dépend du coût horaire fourni."
+            };
+            const walker = document.createTreeWalker(result, NodeFilter.SHOW_TEXT);
+            while (walker.nextNode()) {
+                const node = walker.currentNode;
+                if (labels[node.textContent]) node.textContent = labels[node.textContent];
+            }
+            result.querySelectorAll("h2, .value-grid strong").forEach(el => { el.textContent = translate(el.textContent); });
+        }
         result.hidden = false;
         result.focus();
     });
