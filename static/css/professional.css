@@ -148,7 +148,7 @@ h3 {
     color: var(--ink);
     background: var(--paper);
     box-shadow: .22rem .22rem 0 var(--coral);
-    font: 700 .78rem/1 var(--mono);
+    font: 800 1rem/1 var(--mono);
 }
 
 nav {
