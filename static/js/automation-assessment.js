@@ -170,6 +170,7 @@
         result.focus();
     });
 
-    document.getElementById("copyrightYear").textContent = new Date().getFullYear();
+    const copyrightYear = document.getElementById("copyrightYear");
+    if (copyrightYear) copyrightYear.textContent = new Date().getFullYear();
     showStep(0);
 })();

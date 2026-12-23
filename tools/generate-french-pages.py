@@ -28,7 +28,7 @@ PAGES = {
         "Je repère les tâches répétitives, simplifie le processus et réalise une automatisation au périmètre et au prix convenus.", [
         ("Comprendre le processus", "Je relève les étapes manuelles, les exceptions et les applications concernées. Nous définissons un résultat mesurable avant de choisir les étapes à automatiser."),
         ("Relier les systèmes", "Pour le tri des demandes, un système peut extraire les données, retrouver le client et mettre à jour le CRM une seule fois. Une personne approuve les décisions qui le nécessitent. Les erreurs doivent pouvoir être reprises sans créer de doublons."),
-        ("Mesurer et transmettre", "Une mission peut inclure une évaluation, un sprint sur un processus ou un système couvrant plusieurs processus. Les gains se calculent à partir de vos volumes et temps réels. L’évaluation interactive en anglais reste disponible sur la page correspondante.")]),
+        ("Mesurer et transmettre", "Une mission peut inclure une évaluation, un sprint sur un processus ou un système couvrant plusieurs processus. Les gains se calculent à partir de vos volumes et temps réels. Vous pouvez commencer par l’évaluation interactive ci-dessous.")]),
     "engineering-assets": ("projets-ingenierie", "Projets publics et études de cas en ingénierie",
         "Explorez des logiciels publics, leurs décisions techniques et des études de cas de Pierre-Henry Soria.", [
         ("Logiciels publics", "pH7Builder montre les décisions prises sur une plateforme open source maintenue sur la durée. ToucanDB présente une approche de recherche locale avec SQLite et FAISS. pH7Console et SucceedAI explorent des outils privés et contrôlés par l’utilisateur."),
@@ -109,7 +109,7 @@ def assessment():
           <button class="button button-primary" type="submit" id="assessmentSubmit" hidden>Analyser le processus</button>
         </div>
       </form>
-      <div id="assessmentResult" class="assessment-result" tabindex="-1" hidden></div>
+      <div id="assessmentResult" class="page-width assessment-result" tabindex="-1" hidden aria-live="polite"></div>
       </div>
     </section>'''
 
@@ -162,7 +162,7 @@ def render(source, page):
   <link rel="alternate" hreflang="x-default" href="{url(source)}" />
   <link rel="icon" type="image/svg+xml" href="./static/img/favicon-ph-v3.svg" />
   <link rel="icon" type="image/png" sizes="48x48" href="./favicon-ph-v3-48.png" />
-  <link rel="stylesheet" href="./static/css/professional.css?v=20261223-ph-bold" />
+  <link rel="stylesheet" href="./static/css/professional.css?v=20261223-bilingual" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Pierre-Henry Soria" />
   <meta property="og:title" content="{escape(title)} | Pierre-Henry Soria" />

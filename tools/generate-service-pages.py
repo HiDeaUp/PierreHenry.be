@@ -200,7 +200,7 @@ def render(page, lang):
     {alternate}
     <link rel="icon" type="image/svg+xml" href="./static/img/favicon-ph-v3.svg" />
     <link rel="icon" type="image/png" sizes="48x48" href="./favicon-ph-v3-48.png" />
-    <link rel="stylesheet" href="./static/css/professional.css?v=20261223-ph-bold" />
+    <link rel="stylesheet" href="./static/css/professional.css?v=20261223-bilingual" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="{title} | Pierre-Henry Soria" />
     <meta property="og:description" content="{summary}" />
@@ -234,7 +234,7 @@ def render(page, lang):
             {sources}
             <h2>{"Autres missions et études de cas" if fr else "Related services and case studies"}</h2>
             <ul class="deliverable-list">{related}</ul>
-            <p><a href="./index.html">{"Site principal en anglais" if fr else "Main website"}</a> · <a href="./engineering-assets.html">{"Projets publics (anglais)" if fr else "Public engineering projects"}</a></p>
+            <p><a href="./{"index-fr.html" if fr else "index.html"}">{"Accueil" if fr else "Main website"}</a> · <a href="./{"projets-ingenierie.html" if fr else "engineering-assets.html"}">{"Projets publics" if fr else "Public engineering projects"}</a></p>
         </article></div>
     </main>
     <footer class="site-footer"><div class="page-width"><p>© Pierre-Henry Soria</p></div></footer>
