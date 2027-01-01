@@ -153,6 +153,16 @@ def render(source, page):
           <section><h2>Choisir une première étape</h2>
           <p>Si le livrable est défini, indiquez le jalon et les critères d’acceptation. Si la cause ou le périmètre reste incertain, consultez le <a href="./mission-risque-production.html">diagnostic de cinq jours</a>. Pour un incident en cours, décrivez son impact sur la page de <a href="./production-troubleshooting-fr.html">diagnostic en production</a>.</p>
           <p>Pour une mission plus longue, indiquez les décisions ou systèmes à prendre en charge et la capacité souhaitée. Pour une formation, précisez les compétences et le temps disponible. Je proposerai le format adapté et préciserai ce que couvre le devis.</p></section>
+          <section aria-labelledby="suivi-title">
+          <h2 id="suivi-title">À quoi ressemble un point d’avancement ?</h2>
+          <p>Nous convenons du rythme des points et des personnes qui prennent les décisions avant de commencer. Je garde les messages courts et utiles. Voici un exemple fictif pour une intégration :</p>
+          <ul class="deliverable-list">
+            <li><strong>Vérifié :</strong> L’environnement de test reproduit la requête en échec.</li>
+            <li><strong>Suite :</strong> Vérifier les tentatives automatiques avant de modifier le comportement en production.</li>
+            <li><strong>Décision attendue :</strong> Confirmer qui peut approuver la politique de nouvelle tentative et à quelle date.</li>
+          </ul>
+          <p>Je signale les blocages au fur et à mesure et je documente les changements de périmètre convenus avant de réaliser le travail supplémentaire.</p>
+          </section>
           <section><h2>Après votre demande</h2><p>Je vous poserai les questions utiles sur l’impact, les accès et les personnes qui prennent les décisions. Si la mission convient, nous conviendrons par écrit du périmètre, des livrables, des critères d’acceptation et des honoraires avant de commencer.</p></section>'''
     if source == "index":
         extra = '''<section><h2>Expérience en production</h2>
