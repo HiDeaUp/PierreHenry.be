@@ -171,6 +171,11 @@ def render(source, page):
           <h3>Ce que vous recevez</h3><p>Une synthèse des éléments vérifiés, une carte du parcours et des corrections classées par impact et effort. Un petit correctif peut être convenu dans la limite des quinze heures.</p>
           <p>Le diagnostic prévoit cinq jours ouvrés après mise à disposition des accès convenus. Le devis fixe le périmètre et le prix. Pour commencer, indiquez le lien public de l’application, le parcours concerné et le résultat souhaité.</p>
           <p><a class="button button-primary" href="mailto:pierre@pierrehenry.dev?subject=Diagnostic%20application%20mobile">Demander un devis pour le diagnostic mobile</a></p></section>'''
+    if source == "ai-engineer":
+        extra = '''<section id="diagnostic-rag"><h2>Diagnostic de recherche documentaire pour une application IA</h2>
+          <p>Si votre prototype retrouve des passages peu pertinents, je peux examiner un parcours de recherche, les sources disponibles et les règles d’accès. Nous choisissons ensemble des exemples de questions pour vérifier les résultats.</p>
+          <p>Dans le cadre du <a href="./mission-risque-production.html">diagnostic de cinq jours</a>, jusqu’à quinze heures, vous recevez les observations, les risques et un plan d’évaluation priorisé. Une intégration complète fait l’objet d’un devis séparé.</p>
+          <p><a href="https://github.com/ToucanDB/ToucanDB/blob/main/docs/rag.md">Examiner l’exemple public ToucanDB</a> · <a class="button button-primary" href="mailto:pierre@pierrehenry.dev?subject=Diagnostic%20recherche%20IA">Demander un devis</a></p></section>'''
     if source == "index":
         extra = '''<section><h2>Expérience en production</h2>
           <p>Chez Zambrero, j’ai contribué à réduire les incidents de commande en ligne d’environ huit par semaine à zéro. Le travail portait sur AWS, le cache, SQL et l’intégration Pronto 4GL. <a href="./case-ordering-reliability-fr.html">Lire l’étude de cas</a>.</p>
