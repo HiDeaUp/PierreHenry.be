@@ -1,18 +1,34 @@
-"""Flag former-employer names in public marketing copy.
+"""Flag employer names outside the public pages where attribution was reviewed.
 
-The professional CV is excluded because factual employment history
-can name employers. Review those separately before publishing.
+Names and high-level responsibilities can establish professional context.
+Review new references for accuracy and confidentiality before allowing them here.
 """
 from pathlib import Path
 import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-EMPLOYERS = re.compile(
-    r"\b(?:Updoc|FIG\s+Health|Zambrero|Sine\s*[/&]\s*Honeywell|"
-    r"Honeywell|Eyemagnet|ANZ)\b",
-    re.IGNORECASE,
-)
+EMPLOYERS = {
+    "ANZ": r"\bANZ\b",
+    "Zambrero": r"\bZambrero\b",
+    "Sine": r"\bSine\b",
+    "Honeywell": r"\bHoneywell\b",
+    "Updoc": r"\bUpdoc\b",
+    "FIG Health": r"\bFIG\s+Health\b",
+    "Eyemagnet": r"\bEyemagnet\b",
+}
+PATTERNS = {name: re.compile(pattern, re.IGNORECASE) for name, pattern in EMPLOYERS.items()}
+EXPERIENCE = frozenset(EMPLOYERS)
+APPROVED = {
+    "index.html": EXPERIENCE,
+    "index-fr.html": EXPERIENCE,
+    "tools/generate-french-pages.py": EXPERIENCE,
+    "case-ordering-reliability.html": {"Zambrero"},
+    "case-ordering-reliability-fr.html": {"Zambrero"},
+    "case-cloud-healthcare.html": {"FIG Health"},
+    "case-cloud-healthcare-fr.html": {"FIG Health"},
+    "tools/generate-service-pages.py": {"Zambrero", "FIG Health"},
+}
 
 
 def public_copy_files():
@@ -32,17 +48,24 @@ def public_copy_files():
             yield path
 
 
+def unreviewed_references(path, content):
+    approved = APPROVED.get(str(path), set())
+    for number, line in enumerate(content.splitlines(), 1):
+        for name, pattern in PATTERNS.items():
+            if name not in approved and pattern.search(line):
+                yield number, name
+
+
 def main():
     findings = []
     for path in public_copy_files():
-        for number, line in enumerate((ROOT / path).read_text(encoding="utf-8").splitlines(), 1):
-            if EMPLOYERS.search(line):
-                findings.append(f"{path}:{number}")
+        for number, name in unreviewed_references(path, (ROOT / path).read_text(encoding="utf-8")):
+            findings.append(f"{path}:{number}: {name}")
     if findings:
-        print("Review employer references in public copy:")
+        print("Review new employer references in public copy:")
         print("\n".join(findings))
         return 1
-    print("No former-employer names found in public marketing copy.")
+    print("No unreviewed employer references found in public marketing copy.")
     return 0
 
 
