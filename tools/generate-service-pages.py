@@ -104,6 +104,7 @@ PAGES = [
                 ("The problem", "Online ordering incidents interrupted a customer facing workflow. Finding the cause required looking across the application and its supporting systems."),
                 ("The work", "I investigated AWS behaviour, caching, SQL queries and indexes alongside the existing Pronto 4GL integration. The work involved changes across those layers."),
                 ("The outcome", "The work helped reduce recurring ordering outages from about eight a week to zero. A new incident needs its own investigation."),
+                ("What to check in a similar incident", "Start with the failing customer journey and the time of the failure. Compare application errors with cache behaviour, database queries and integration responses. Use the evidence to narrow the next check before changing production."),
             ],
         },
         "fr": {
@@ -113,6 +114,7 @@ PAGES = [
                 ("Le problème", "Des incidents interrompaient le parcours de commande. Pour en trouver la cause, il fallait examiner l’application et les systèmes qui la soutenaient."),
                 ("Le travail", "J’ai étudié le comportement d’AWS, du cache, des requêtes SQL et des index, ainsi que l’intégration Pronto 4GL existante. Les corrections ont concerné plusieurs couches."),
                 ("Le résultat", "Les corrections ont contribué à faire passer les pannes récurrentes de commande d’environ huit par semaine à zéro. Chaque nouvel incident demande son propre diagnostic."),
+                ("Que vérifier lors d’un incident similaire ?", "Partez du parcours en échec et de l’heure de l’incident. Comparez les erreurs applicatives avec le comportement du cache, les requêtes et les réponses de l’intégration. Ces éléments permettent de choisir la prochaine vérification avant de modifier la production."),
             ],
         },
     },
@@ -125,6 +127,7 @@ PAGES = [
                 ("The scope", "The platform included clinical records, notes, prescriptions and referrals, with patient permissions and audit history. The work covered architecture through production delivery."),
                 ("Engineering decisions", "I used Terraform and AWS services for infrastructure, with GitHub Actions for delivery. The system included access controls and encryption. AI workflows used practitioner review and escalation."),
                 ("What this demonstrates", "The work combined product delivery with the operational requirements of healthcare software. The public project summary excludes patient data and internal implementation details."),
+                ("Questions for a similar platform", "Which roles can access each record, and how will access be audited? Where a workflow uses AI, define what a practitioner reviews and how an uncertain result is escalated. These questions help set the scope of an architecture review."),
             ],
         },
         "fr": {
@@ -134,6 +137,7 @@ PAGES = [
                 ("Le périmètre", "La plateforme comprenait les dossiers cliniques, les notes, les prescriptions et les demandes de référence, avec des permissions et un historique d’audit. Le travail allait de l’architecture à la production."),
                 ("Les choix techniques", "J’ai utilisé Terraform et AWS pour l’infrastructure, avec GitHub Actions pour la livraison. Le système comprenait des contrôles d’accès et du chiffrement. Les parcours IA prévoyaient une revue par un praticien."),
                 ("Ce que ce travail montre", "La mission associait la livraison produit aux contraintes d’exploitation des logiciels de santé. Ce résumé public ne contient aucune donnée de patient."),
+                ("Questions pour une plateforme similaire", "Quels rôles peuvent accéder à chaque dossier et comment tracer les accès ? Pour un parcours utilisant l’IA, définissez ce que le praticien vérifie et comment transmettre un résultat incertain. Ces questions aident à cadrer la revue d’architecture."),
             ],
         },
     },
