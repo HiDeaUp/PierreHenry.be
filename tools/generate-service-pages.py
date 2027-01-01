@@ -141,6 +141,32 @@ PAGES = [
             ],
         },
     },
+    {
+        "slug": "hiring-software-contractor",
+        "kind": "guide",
+        "en": {
+            "title": "Hiring a Senior Software Contractor for a Blocked Release",
+            "summary": "A practical guide for engineering managers deciding how to bring in a senior contractor when a release is blocked, an integration is failing or the team needs technical ownership.",
+            "sections": [
+                ("Start with the impact", "Write down the affected user journey, when it last worked and what is at risk if it stays blocked. Share a redacted error, recent changes and checks already made. Identify who can make decisions and what access can safely be provided."),
+                ("Choose the right first step", "If the cause is unclear, a time-boxed investigation can establish evidence and options. If the change and acceptance criteria are clear, a scoped milestone may fit. If priorities will evolve and your team needs ongoing technical ownership, discuss an embedded contract and review capacity regularly."),
+                ("Ask for evidence you can inspect", "Ask a contractor to explain a comparable decision, the alternatives considered and how the change was verified. For example, my pH7Builder repository shows the maintenance history of a long-running PHP platform. ToucanDB shows my work on local search and retrieval. Client systems and confidential incident details stay private."),
+                ("Agree on the working terms", "Set the scope, exclusions, fee, payment schedule, decision owner and handover in writing. For onsite work from New Zealand, agree on travel, accommodation and related expenses in advance. Work authorisation and local contracting requirements need to be checked for the destination."),
+                ("Define what good looks like", "For a failing checkout, for example, agree on a test that reproduces the failure and a way to verify the fix without risking live orders. An initial hypothesis can be quick when evidence is available; a safe recovery depends on the system. Ask for a short handover covering what changed, how to verify it and what remains open."),
+            ],
+        },
+        "fr": {
+            "title": "Recruter un ingénieur logiciel indépendant pour débloquer une livraison",
+            "summary": "Un guide pratique pour les responsables techniques qui cherchent un ingénieur senior lorsqu’une livraison est bloquée, qu’une intégration échoue ou qu’une équipe a besoin de direction technique.",
+            "sections": [
+                ("Commencer par l’impact", "Notez le parcours utilisateur touché, la dernière date de fonctionnement et les risques si le problème persiste. Partagez une erreur anonymisée, les changements récents et les vérifications déjà faites. Identifiez la personne qui décide et les accès qui peuvent être accordés en sécurité."),
+                ("Choisir la première étape", "Si la cause est inconnue, un diagnostic limité dans le temps permet de comparer les options. Si le changement et les critères d’acceptation sont clairs, un jalon défini peut convenir. Si les priorités évoluent et que l’équipe a besoin d’un responsable technique, discutons d’une mission intégrée et de sa capacité."),
+                ("Demander des éléments vérifiables", "Demandez à l’ingénieur d’expliquer une décision comparable, les options étudiées et la manière de vérifier le changement. Le dépôt pH7Builder montre l’historique de maintenance d’une plateforme PHP sur la durée. ToucanDB présente mon travail sur la recherche locale. Les systèmes des clients et les détails confidentiels restent privés."),
+                ("Convenir des conditions", "Mettez par écrit le périmètre, les exclusions, les honoraires, le calendrier de paiement, le responsable des décisions et la transmission. Pour une intervention sur place depuis la Nouvelle-Zélande, convenez à l’avance des frais de voyage, de logement et des dépenses associées. Vérifiez les droits de travail et les conditions locales."),
+                ("Définir un résultat vérifiable", "Pour une commande qui échoue, convenez par exemple d’un test qui reproduit la panne et d’une vérification de la correction sans risquer les commandes réelles. Une première hypothèse peut venir vite si les éléments sont disponibles. Le rétablissement dépend du système. Prévoyez une transmission courte sur les changements, leur vérification et les points ouverts."),
+            ],
+        },
+    },
 ]
 
 # Questions and evidence are specific to the service a client is evaluating.
@@ -175,6 +201,7 @@ def enquiry_link(slug, lang):
         "engineering-mentoring": ("Team training enquiry", "Demande de formation d’équipe"),
         "case-ordering-reliability": ("Ordering reliability enquiry", "Demande sur la fiabilité des commandes"),
         "case-cloud-healthcare": ("Healthcare architecture enquiry", "Demande sur une architecture de santé"),
+        "hiring-software-contractor": ("Senior software contractor enquiry", "Demande de mission d’ingénierie senior"),
     }
     fr = lang == "fr"
     subject = subjects.get(slug, ("Engineering enquiry", "Demande de mission"))[int(fr)]
@@ -213,6 +240,7 @@ EVIDENCE = {
     "engineering-mentoring": (),
     "case-ordering-reliability": ("production-troubleshooting",),
     "case-cloud-healthcare": ("cloud-infrastructure",),
+    "hiring-software-contractor": ("contract-engineering", "production-troubleshooting", "case-ordering-reliability"),
 }
 
 def evidence_links(slug, lang):
@@ -228,6 +256,9 @@ def evidence_links(slug, lang):
                      ("Cours de génie logiciel sur Udemy" if fr else "Software engineering courses on Udemy") + '</a></li>')
         items.append('<li><a href="https://www.youtube.com/@pH7Programming/videos">' +
                      ("Tutoriels techniques sur YouTube" if fr else "Technical tutorials on YouTube") + '</a></li>')
+    if slug == "hiring-software-contractor":
+        items.append('<li><a href="./' + ('projets-ingenierie.html' if fr else 'engineering-assets.html') + '">' +
+                     ("Projets publics, dont pH7Builder et ToucanDB" if fr else "Public projects, including pH7Builder and ToucanDB") + '</a></li>')
     return (f'<section><h2>{"Exemples et ressources" if fr else "Relevant work and resources"}</h2>'
             f'<ul class="deliverable-list">{"".join(items)}</ul></section>')
 
@@ -246,6 +277,7 @@ def render(page, lang):
     related = "\n".join(
         f'<li><a href="./{filename(p, lang)}">{escape(p[lang]["title"])}</a></li>'
         for p in PAGES if p is not page and p["slug"] not in evidence
+        and (p.get("kind") != "guide" or page["slug"] in ("contract-engineering", "production-troubleshooting"))
     )
     sources = ""
     if page["slug"].startswith("case-"):
@@ -254,12 +286,16 @@ def render(page, lang):
         sources = f'<p><a href="./{target}">{label}</a></p>'
     schema = {
         "@context": "https://schema.org",
-        "@type": "WebPage" if page["slug"].startswith("case-") else "Service",
+        "@type": "WebPage" if page.get("kind") == "guide" else "Article" if page["slug"].startswith("case-") else "Service",
         "@id": url + "#page", "url": url, "name": content["title"],
         "description": content["summary"],
     }
     if page["slug"].startswith("case-"):
         schema["@type"] = "Article"
+        schema["author"] = {"@id": PERSON, "@type": "Person", "name": "Pierre-Henry Soria",
+                            "url": "https://pierrehenry.dev/"}
+        schema["inLanguage"] = lang
+    elif page.get("kind") == "guide":
         schema["author"] = {"@id": PERSON, "@type": "Person", "name": "Pierre-Henry Soria",
                             "url": "https://pierrehenry.dev/"}
         schema["inLanguage"] = lang
@@ -340,7 +376,7 @@ def render(page, lang):
     <main id="main-content">
         <header class="subpage-hero"><div class="page-width">
             <h1>{title}</h1><p class="subpage-summary">{summary}</p>
-            {('<p class="byline">Par Pierre-Henry Soria</p>' if fr else '<p class="byline">By Pierre-Henry Soria</p>') if page["slug"].startswith("case-") else ""}
+            {('<p class="byline">Par Pierre-Henry Soria</p>' if fr else '<p class="byline">By Pierre-Henry Soria</p>') if page["slug"].startswith("case-") or page.get("kind") == "guide" else ""}
             <a class="button button-primary" href="{enquiry_link(page['slug'], lang)}">{contact}</a>
         </div></header>
         <div class="page-width service-layout bilingual-content"><article>
