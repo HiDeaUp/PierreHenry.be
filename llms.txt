@@ -74,6 +74,8 @@ NatureTech is an area of interest, including conservation, biodiversity, wildlif
 
 ## Contract engineering and French resources
 
+- [Hiring a senior software contractor](https://www.pierrehenry.be/hiring-software-contractor.html): How to scope a blocked release, review evidence and agree on a working arrangement.
+- [Préparer une mission d’ingénierie](https://www.pierrehenry.be/hiring-software-contractor-fr.html): Guide pour cadrer une livraison bloquée et convenir des conditions de mission.
 - [Contract engineering in the Pacific](https://www.pierrehenry.be/contract-engineering.html): Remote and agreed onsite engagements, including travel terms.
 - [Production troubleshooting](https://www.pierrehenry.be/production-troubleshooting.html): Investigating application, database and infrastructure incidents.
 - [AWS and Terraform](https://www.pierrehenry.be/cloud-infrastructure.html): Cloud infrastructure and delivery.

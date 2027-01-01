@@ -169,6 +169,8 @@ def render(source, page):
           <p>Si votre agence ou cabinet de conseil manque de capacité sur une livraison, je peux prendre en charge un périmètre backend, cloud ou intégration IA. Nous convenons du responsable de la relation client et du circuit de décision avant de commencer.</p>
           <p>Indiquez le jalon, les technologies, le temps disponible et les contraintes de transmission. Je pourrai proposer un plan avec critères d’acceptation, points d’avancement écrits et transmission.</p>
           <p><a class="button button-primary" href="mailto:pierre@pierrehenry.dev?subject=Partenariat%20technique%20agence">Discuter d’une mission en agence</a></p></section>'''
+        extra += '''\n          <section><h2>Préparer une mission d’ingénierie</h2>
+          <p>Vous cherchez un renfort pour une livraison bloquée ? <a href="./hiring-software-contractor-fr.html">Ce guide explique comment cadrer le besoin et vérifier les éléments techniques</a>.</p></section>'''
     if source == "production-risk-sprint":
         extra = '''<section id="mobile"><h2>Diagnostic d’une application mobile</h2>
           <p>Pour une application iOS ou Android existante, choisissons un parcours important, comme l’inscription, la réservation ou le paiement. Je le suis depuis l’application jusqu’aux API et au déploiement.</p>
