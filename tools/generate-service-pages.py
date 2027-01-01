@@ -99,21 +99,21 @@ PAGES = [
         "slug": "case-ordering-reliability",
         "en": {
             "title": "Case Study · Improving Online Ordering Reliability",
-            "summary": "At Zambrero, I worked on production ordering reliability across application code, AWS, caching and SQL.",
+            "summary": "I worked on production ordering reliability across application code, AWS, caching and SQL.",
             "sections": [
                 ("The problem", "Online ordering incidents interrupted a customer facing workflow. Finding the cause required looking across the application and its supporting systems."),
-                ("The work", "I investigated AWS behaviour, caching, SQL queries and indexes alongside the existing Pronto 4GL integration. The work involved changes across those layers."),
-                ("The outcome", "The work helped reduce recurring ordering outages from about eight a week to zero. A new incident needs its own investigation."),
+                ("The work", "I investigated AWS behaviour, caching, SQL queries and indexes alongside an existing back-office integration. The work involved changes across those layers."),
+                ("The outcome", "The changes helped reduce recurring ordering failures. A new incident needs its own investigation."),
                 ("What to check in a similar incident", "Start with the failing customer journey and the time of the failure. Compare application errors with cache behaviour, database queries and integration responses. Use the evidence to narrow the next check before changing production."),
             ],
         },
         "fr": {
             "title": "Étude de cas · Fiabilité des commandes en ligne",
-            "summary": "Chez Zambrero, j’ai travaillé sur la fiabilité des commandes en production, du code applicatif à AWS, au cache et à SQL.",
+            "summary": "J’ai travaillé sur la fiabilité des commandes en production, du code applicatif à AWS, au cache et à SQL.",
             "sections": [
                 ("Le problème", "Des incidents interrompaient le parcours de commande. Pour en trouver la cause, il fallait examiner l’application et les systèmes qui la soutenaient."),
-                ("Le travail", "J’ai étudié le comportement d’AWS, du cache, des requêtes SQL et des index, ainsi que l’intégration Pronto 4GL existante. Les corrections ont concerné plusieurs couches."),
-                ("Le résultat", "Les corrections ont contribué à faire passer les pannes récurrentes de commande d’environ huit par semaine à zéro. Chaque nouvel incident demande son propre diagnostic."),
+                ("Le travail", "J’ai étudié le comportement d’AWS, du cache, des requêtes SQL et des index, ainsi qu’une intégration existante avec le système de gestion. Les corrections ont concerné plusieurs couches."),
+                ("Le résultat", "Les corrections ont contribué à réduire les pannes récurrentes de commande. Chaque nouvel incident demande son propre diagnostic."),
                 ("Que vérifier lors d’un incident similaire ?", "Partez du parcours en échec et de l’heure de l’incident. Comparez les erreurs applicatives avec le comportement du cache, les requêtes et les réponses de l’intégration. Ces éléments permettent de choisir la prochaine vérification avant de modifier la production."),
             ],
         },
@@ -122,7 +122,7 @@ PAGES = [
         "slug": "case-cloud-healthcare",
         "en": {
             "title": "Case Study · Building a Healthcare Platform on AWS",
-            "summary": "At FIG Health, I built a healthcare platform spanning mobile apps, patient portals, backend APIs and cloud infrastructure.",
+            "summary": "In a previous healthcare engineering role, I worked on mobile apps, patient portals, backend APIs and cloud infrastructure.",
             "sections": [
                 ("The scope", "The platform included clinical records, notes, prescriptions and referrals, with patient permissions and audit history. The work covered architecture through production delivery."),
                 ("Engineering decisions", "I used Terraform and AWS services for infrastructure, with GitHub Actions for delivery. The system included access controls and encryption. AI workflows used practitioner review and escalation."),
@@ -132,7 +132,7 @@ PAGES = [
         },
         "fr": {
             "title": "Étude de cas · Plateforme de santé sur AWS",
-            "summary": "Chez FIG Health, j’ai construit une plateforme de santé comprenant des applications mobiles, des portails patients, des API et une infrastructure cloud.",
+            "summary": "Lors d’une précédente mission en santé, j’ai travaillé sur des applications mobiles, des portails patients, des API et une infrastructure cloud.",
             "sections": [
                 ("Le périmètre", "La plateforme comprenait les dossiers cliniques, les notes, les prescriptions et les demandes de référence, avec des permissions et un historique d’audit. Le travail allait de l’architecture à la production."),
                 ("Les choix techniques", "J’ai utilisé Terraform et AWS pour l’infrastructure, avec GitHub Actions pour la livraison. Le système comprenait des contrôles d’accès et du chiffrement. Les parcours IA prévoyaient une revue par un praticien."),

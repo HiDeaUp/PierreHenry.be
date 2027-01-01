@@ -14,7 +14,7 @@ PAGES = {
         ("Résoudre un problème de production", "Une API ne répond plus, une commande échoue ou un déploiement bloque l’équipe ? Je commence par les symptômes, les journaux et les changements récents. Je peux formuler rapidement une première hypothèse si les accès sont prêts. Le délai de correction dépend du système et des preuves disponibles."),
         ("Missions et déplacements", "Basé à Wellington, je suis disponible pour des missions à distance en Nouvelle-Zélande, en Australie, en Nouvelle-Calédonie, aux Fidji, à Singapour et dans le Pacifique. Une intervention sur place peut être convenue si l’entreprise prend en charge les frais de voyage, de logement et les autres frais convenus. Les droits de travail et les conditions locales sont à vérifier."),
         ("Ingénierie et transmission", "Je travaille notamment avec TypeScript, PHP, AWS, Terraform, Node.js et les bases de données. Je peux aussi accompagner une équipe par des revues de code, des ateliers et du mentorat sur ses propres systèmes."),
-        ("Expérience et preuves publiques", "J’ai travaillé sur les commandes en ligne chez Zambrero, les logiciels de santé chez Updoc et FIG Health et l’automatisation chez ANZ. Mes dépôts publics, articles, vidéos et quatre cours de génie logiciel permettent d’examiner mon travail et ma façon d’enseigner.")]),
+        ("Expérience et preuves publiques", "J’ai travaillé sur les commandes en ligne, les logiciels de santé et l’automatisation dans les services financiers. Mes dépôts publics, articles, vidéos et quatre cours de génie logiciel permettent d’examiner mon travail et ma façon d’enseigner.")]),
     "work-with-me": ("conseil-ingenierie", "Conseil et missions d’ingénierie logicielle",
         "Je propose des missions ciblées de diagnostic, de réalisation et de direction technique pour les équipes produit.", [
         ("Diagnostic des risques en production", "Quand une décision bloque la suite, je peux examiner le parcours utilisateur, les données et les risques. Le sprint prévoit cinq jours ouvrés et jusqu’à 15 heures, avec des priorités écrites et une transmission. Un petit prototype peut être convenu dans le périmètre."),
@@ -35,7 +35,7 @@ PAGES = {
     "engineering-assets": ("projets-ingenierie", "Projets publics et études de cas en ingénierie",
         "Explorez des logiciels publics, leurs décisions techniques et des études de cas de Pierre-Henry Soria.", [
         ("Logiciels publics", "pH7Builder montre les décisions prises sur une plateforme open source maintenue sur la durée. ToucanDB présente une approche de recherche locale avec SQLite et FAISS. pH7Console et SucceedAI explorent des outils privés et contrôlés par l’utilisateur."),
-        ("Études de cas", "Les études sur les commandes chez Zambrero et la plateforme de santé FIG Health décrivent le contexte, les choix techniques et les limites des informations publiques."),
+        ("Études de cas", "Les études sur les commandes et les plateformes de santé décrivent le contexte, les choix techniques et les limites des informations publiques."),
         ("Formation et publication", "Mes cours Udemy et tutoriels YouTube présentent des exemples de programmation et de conception. Les articles techniques expliquent aussi des décisions de maintenance et d’intégration.")]),
     "production-risk-sprint": ("mission-risque-production", "Diagnostic des risques de production",
         "En cinq jours ouvrés et jusqu’à quinze heures, j’examine un risque technique et livre des priorités écrites.", [
@@ -44,12 +44,12 @@ PAGES = {
         ("Livrables", "Vous recevez une synthèse écrite, des priorités et les risques restants, avec un échange facultatif de soixante minutes. Une réalisation plus importante fait l’objet d’un périmètre séparé.")]),
     "healthtech-ai-product-engineer": ("ingenierie-sante", "Ingénierie des produits numériques de santé",
         "J’aide les équipes de santé à livrer des applications et des API fiables, avec des accès et des responsabilités explicites.", [
-        ("Applications et API", "Chez Updoc et FIG Health, j’ai travaillé sur des applications mobiles et web, des portails patients et des API de santé. Les parcours cliniques demandent des permissions claires et une traçabilité adaptée."),
+        ("Applications et API", "Dans des missions en santé, j’ai travaillé sur des applications mobiles et web, des portails patients et des API de santé. Les parcours cliniques demandent des permissions claires et une traçabilité adaptée."),
         ("IA et revue humaine", "Une fonctionnalité d’IA doit préciser ses sources, ses limites et les situations qui nécessitent une revue par un praticien. Je peux aider à concevoir et vérifier ces parcours."),
         ("Commencer une mission", "Nous pouvons partir d’une intégration bloquée ou d’un risque de production, puis convenir de critères de livraison vérifiables.")]),
     "foodtech-product-engineer": ("ingenierie-alimentaire", "Ingénierie des commandes et produits alimentaires",
         "Je travaille sur les commandes en ligne, les intégrations et les données qui soutiennent les produits alimentaires.", [
-        ("Commandes et opérations", "Chez Zambrero, j’ai travaillé sur la fiabilité des commandes et les intégrations de livraison. Les incidents demandaient d’examiner l’application, les données et le cloud."),
+        ("Commandes et opérations", "Dans une mission précédente, j’ai travaillé sur la fiabilité des commandes et les intégrations de livraison. Les incidents demandaient d’examiner l’application, les données et le cloud."),
         ("Produits et données", "Avec Lifyzer, j’ai développé des services de données alimentaires et des applications mobiles. L’accès hors ligne et la qualité des données influencent les décisions produit."),
         ("Démarrer", "Partagez le parcours concerné, les erreurs observées et l’impact sur les opérations. Nous pouvons définir un diagnostic ou une réalisation ciblée.")]),
     "now": ("maintenant", "Ce que je fais en ce moment",
@@ -183,9 +183,9 @@ def render(source, page):
           <p><a href="https://github.com/ToucanDB/ToucanDB/blob/main/docs/rag.md">Examiner l’exemple public ToucanDB</a> · <a class="button button-primary" href="mailto:pierre@pierrehenry.dev?subject=Diagnostic%20recherche%20IA">Demander un devis</a></p></section>'''
     if source == "index":
         extra = '''<section><h2>Expérience en production</h2>
-          <p>Chez Zambrero, j’ai contribué à réduire les incidents de commande en ligne d’environ huit par semaine à zéro. Le travail portait sur AWS, le cache, SQL et l’intégration Pronto 4GL. <a href="./case-ordering-reliability-fr.html">Lire l’étude de cas</a>.</p>
-          <p>Chez FIG Health, j’ai travaillé sur les applications mobiles, les portails patients et les API, avec Terraform et AWS. <a href="./case-cloud-healthcare-fr.html">Voir les décisions techniques</a>.</p>
-          <p>Chez Eyemagnet, j’ai développé des applications web et des API avec PHP, Symfony, JavaScript et PostgreSQL. Chez ANZ, j’ai travaillé sur des outils internes et l’automatisation.</p></section>
+          <p>Dans une précédente mission, j’ai contribué à réduire les incidents de commande en ligne. Le travail portait sur AWS, le cache, SQL et une intégration avec le système de gestion. <a href="./case-ordering-reliability-fr.html">Lire l’étude de cas</a>.</p>
+          <p>Dans une mission en santé, j’ai travaillé sur les applications mobiles, les portails patients et les API, avec Terraform et AWS. <a href="./case-cloud-healthcare-fr.html">Voir les décisions techniques</a>.</p>
+          <p>En Nouvelle-Zélande, j’ai développé des applications web et des API avec PHP, Symfony, JavaScript et PostgreSQL. J’ai aussi travaillé sur des outils internes et l’automatisation dans les services financiers.</p></section>
           <section><h2>Projets et enseignement</h2>
           <p>Mes projets publics montrent comment je travaille sur la maintenance, les données et les outils pour développeurs. Mes quatre cours de génie logiciel totalisent plus de 225 000 inscriptions.</p>
           <p><a href="./projets-ingenierie.html">Examiner mes projets publics</a> · <a href="https://www.udemy.com/user/pierresoria/">Cours Udemy</a> · <a href="https://www.youtube.com/@pH7Programming/videos">Vidéos techniques</a> · <a href="https://blog.pierrehenry.be/">Blog technique</a></p></section>'''
