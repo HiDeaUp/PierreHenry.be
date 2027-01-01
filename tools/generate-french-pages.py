@@ -125,6 +125,18 @@ def render(source, page):
               "description": summary, "inLanguage": "fr",
               "about": {"@id": BASE + "#person"}, "isPartOf": {"@id": BASE + "#website"}}
     body = "\n".join(f"<section><h2>{escape(h)}</h2><p>{escape(p)}</p></section>" for h, p in sections)
+    if source == "work-with-me":
+        # Keep the consulting page's problem-to-evidence navigation when regenerating.
+        body = '''<section>
+        <h2>Quel problème cherchez-vous à résoudre ?</h2>
+        <p>Choisissez la situation la plus proche de la vôtre. Je pourrai vous proposer une première étape en fonction de l’impact sur vos utilisateurs et votre équipe.</p>
+        <ul class="deliverable-list">
+          <li><strong>Une livraison est bloquée.</strong> Je peux suivre le parcours utilisateur, repérer les obstacles et préparer un plan de livraison. <a href="./mission-risque-production.html">Voir le périmètre du diagnostic</a>.</li>
+          <li><strong>Un service tombe régulièrement en panne.</strong> Je peux rechercher les causes et classer les corrections selon leur impact. <a href="./case-ordering-reliability-fr.html">Lire l’étude de cas sur les commandes</a>.</li>
+          <li><strong>Un prototype IA doit passer en production.</strong> Nous pouvons définir le parcours, les contrôles humains et les critères de réussite. <a href="./ingenierie-ia.html">Découvrir l’ingénierie de l’IA</a>.</li>
+          <li><strong>Une décision technique ralentit l’équipe.</strong> Je peux comparer les options selon vos contraintes et documenter la prochaine étape. <a href="./case-cloud-healthcare-fr.html">Voir un exemple de travail sur AWS</a>.</li>
+        </ul>
+      </section>\n      ''' + body
     links = [("contract-engineering-fr", "Missions dans le Pacifique"),
              ("production-troubleshooting-fr", "Diagnostic en production"),
              ("cloud-infrastructure-fr", "AWS et Terraform"),
@@ -138,6 +150,9 @@ def render(source, page):
           <p><a href="./mission-risque-production.html">Consulter le périmètre du sprint et ses livrables</a>.</p></section>
           <section><h2>Examiner des exemples</h2>
           <p>Les études de cas présentent le contexte et les choix techniques pour <a href="./case-ordering-reliability-fr.html">la fiabilité des commandes</a> et <a href="./case-cloud-healthcare-fr.html">une plateforme de santé sur AWS</a>. Vous pouvez aussi examiner <a href="./projets-ingenierie.html">mes projets publics</a>.</p></section>
+          <section><h2>Choisir une première étape</h2>
+          <p>Si le livrable est défini, indiquez le jalon et les critères d’acceptation. Si la cause ou le périmètre reste incertain, consultez le <a href="./mission-risque-production.html">diagnostic de cinq jours</a>. Pour un incident en cours, décrivez son impact sur la page de <a href="./production-troubleshooting-fr.html">diagnostic en production</a>.</p>
+          <p>Pour une mission plus longue, indiquez les décisions ou systèmes à prendre en charge et la capacité souhaitée. Pour une formation, précisez les compétences et le temps disponible. Je proposerai le format adapté et préciserai ce que couvre le devis.</p></section>
           <section><h2>Après votre demande</h2><p>Je vous poserai les questions utiles sur l’impact, les accès et les personnes qui prennent les décisions. Si la mission convient, nous conviendrons par écrit du périmètre, des livrables, des critères d’acceptation et des honoraires avant de commencer.</p></section>'''
     if source == "index":
         extra = '''<section><h2>Expérience en production</h2>
