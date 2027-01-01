@@ -3,6 +3,7 @@ from html import escape
 from pathlib import Path
 import json
 import re
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://www.pierrehenry.be/"
@@ -16,7 +17,7 @@ PAGES = [
             "title": "Software Engineering Contractor in New Zealand and the Pacific",
             "summary": "I help teams resolve difficult software and infrastructure problems, deliver changes and build the skills to maintain them. I work from Wellington and can travel for agreed engagements.",
             "sections": [
-                ("When to bring me in", "If a release is stuck, a production service is unreliable or your team needs an experienced engineer to own a difficult change, I can investigate the system and agree on a practical plan with your team."),
+                ("When to bring me in", "If a release is stuck, a production service is unreliable or your team needs an experienced engineer to own a difficult change, I can investigate the system and agree on a practical plan with your team. I work across TypeScript, PHP, Node.js, AWS and Terraform."),
                 ("Where I can work", "I am based in New Zealand and can work remotely with teams in Australia, Fiji, New Caledonia, Singapore and the wider Pacific. Onsite work or relocation can be discussed where the company covers agreed travel, accommodation and related costs. Work authorisation and local contract terms need to be confirmed."),
                 ("How an engagement starts", "Send the symptoms, business impact, stack and access constraints. I can propose a focused assessment, a scoped delivery or an embedded contract. I work at a senior consulting level and quote for the scope and responsibility involved."),
             ],
@@ -25,7 +26,7 @@ PAGES = [
             "title": "Ingénieur logiciel indépendant en Nouvelle-Zélande et dans le Pacifique",
             "summary": "J’aide les équipes à résoudre des problèmes logiciels et d’infrastructure, à livrer les corrections et à développer les compétences nécessaires pour les maintenir. Je travaille depuis Wellington et peux me déplacer pour une mission convenue.",
             "sections": [
-                ("Quand faire appel à moi", "Si une mise en production est bloquée, qu’un service manque de fiabilité ou que votre équipe a besoin d’un ingénieur expérimenté pour piloter un changement difficile, je peux analyser le système et définir un plan avec vous."),
+                ("Quand faire appel à moi", "Si une mise en production est bloquée, qu’un service manque de fiabilité ou que votre équipe a besoin d’un ingénieur expérimenté pour piloter un changement difficile, je peux analyser le système et définir un plan avec vous. Je travaille notamment avec TypeScript, PHP, Node.js, AWS et Terraform."),
                 ("Où je peux intervenir", "Basé en Nouvelle-Zélande, je peux travailler à distance avec des équipes en Australie, aux Fidji, en Nouvelle-Calédonie, à Singapour et dans le Pacifique. Une intervention sur place ou une installation peut être envisagée si l’entreprise couvre les frais de voyage, de logement et les coûts convenus. Les droits de travail et les conditions locales restent à vérifier."),
                 ("Comment démarrer", "Envoyez les symptômes, l’impact métier, les technologies et les contraintes d’accès. Je peux proposer un diagnostic, une mission définie ou un accompagnement intégré à l’équipe. Mes honoraires correspondent à une prestation de conseil senior et aux responsabilités convenues."),
             ],
@@ -141,6 +142,45 @@ PAGES = [
 def filename(page, lang):
     return page["slug"] + ("-fr" if lang == "fr" else "") + ".html"
 
+def enquiry_link(slug, lang):
+    """Keep enquiries specific to the page without collecting data on the site."""
+    subjects = {
+        "contract-engineering": ("Contract engineering enquiry", "Demande de mission d’ingénierie"),
+        "production-troubleshooting": ("Production troubleshooting enquiry", "Demande de diagnostic en production"),
+        "cloud-infrastructure": ("AWS and Terraform enquiry", "Demande AWS et Terraform"),
+        "engineering-mentoring": ("Team training enquiry", "Demande de formation d’équipe"),
+    }
+    fr = lang == "fr"
+    subject = subjects.get(slug, ("Engineering enquiry", "Demande de mission"))[int(fr)]
+    body = ("Bonjour Pierre-Henry,\n\nÉquipe ou entreprise :\nProblème et impact :\nRésultat souhaité :\nÉchéance et contraintes :\n" if fr else
+            "Hi Pierre-Henry,\n\nTeam or company:\nProblem and impact:\nDesired outcome:\nTiming and constraints:\n")
+    return "mailto:pierre@pierrehenry.dev?subject=" + quote(subject) + "&amp;body=" + quote(body)
+
+EVIDENCE = {
+    "contract-engineering": ("case-ordering-reliability", "case-cloud-healthcare"),
+    "production-troubleshooting": ("case-ordering-reliability",),
+    "cloud-infrastructure": ("case-cloud-healthcare",),
+    "engineering-mentoring": (),
+    "case-ordering-reliability": ("production-troubleshooting",),
+    "case-cloud-healthcare": ("cloud-infrastructure",),
+}
+
+def evidence_links(slug, lang):
+    """Connect each offer to the most relevant existing evidence."""
+    fr = lang == "fr"
+    pages = {p["slug"]: p for p in PAGES}
+    items = []
+    for target in EVIDENCE[slug]:
+        page = pages[target]
+        items.append(f'<li><a href="./{filename(page, lang)}">{escape(page[lang]["title"])}</a></li>')
+    if slug == "engineering-mentoring":
+        items.append('<li><a href="https://www.udemy.com/user/pierresoria/">' +
+                     ("Cours de génie logiciel sur Udemy" if fr else "Software engineering courses on Udemy") + '</a></li>')
+        items.append('<li><a href="https://www.youtube.com/@pH7Programming/videos">' +
+                     ("Tutoriels techniques sur YouTube" if fr else "Technical tutorials on YouTube") + '</a></li>')
+    return (f'<section><h2>{"Exemples et ressources" if fr else "Relevant work and resources"}</h2>'
+            f'<ul class="deliverable-list">{"".join(items)}</ul></section>')
+
 def render(page, lang):
     content = page[lang]
     title = escape(content["title"])
@@ -152,14 +192,13 @@ def render(page, lang):
     services = "Missions" if fr else "Services"
     contact = "Discuter de votre projet" if fr else "Discuss your project"
     sections = "\n".join(f"<section><h2>{escape(h)}</h2><p>{escape(p)}</p></section>" for h, p in content["sections"])
+    evidence = EVIDENCE[page["slug"]]
     related = "\n".join(
         f'<li><a href="./{filename(p, lang)}">{escape(p[lang]["title"])}</a></li>'
-        for p in PAGES if p is not page
+        for p in PAGES if p is not page and p["slug"] not in evidence
     )
     sources = ""
-    if page["slug"] == "engineering-mentoring":
-        sources = '<p><a href="https://udemy.com/user/pierresoria/">Udemy</a> · <a href="https://youtube.com/@pH7Programming">YouTube</a></p>'
-    elif page["slug"].startswith("case-"):
+    if page["slug"].startswith("case-"):
         label = "Voir les projets publics" if fr else "Explore public engineering projects"
         target = "projets-ingenierie.html" if fr else "engineering-assets.html"
         sources = f'<p><a href="./{target}">{label}</a></p>'
@@ -227,13 +266,15 @@ def render(page, lang):
         <header class="subpage-hero"><div class="page-width">
             <h1>{title}</h1><p class="subpage-summary">{summary}</p>
             {('<p class="byline">Par Pierre-Henry Soria</p>' if fr else '<p class="byline">By Pierre-Henry Soria</p>') if page["slug"].startswith("case-") else ""}
-            <a class="button button-primary" href="mailto:pierre@pierrehenry.dev?subject={subject}">{contact}</a>
+            <a class="button button-primary" href="{enquiry_link(page['slug'], lang)}">{contact}</a>
         </div></header>
         <div class="page-width service-layout bilingual-content"><article>
             {sections}
             {sources}
+            {evidence_links(page["slug"], lang)}
             <h2>{"Autres missions et études de cas" if fr else "Related services and case studies"}</h2>
             <ul class="deliverable-list">{related}</ul>
+            {'' if page['slug'].startswith('case-') else f'<section><h2>{"Préparer le premier échange" if fr else "Prepare the first conversation"}</h2><p>{"Quelques phrases suffisent. Décrivez le problème, son impact et le résultat souhaité. N’envoyez pas d’identifiants ni de données confidentielles. Je pourrai préciser le périmètre et proposer une première étape." if fr else "A few sentences are enough. Describe the problem, its impact and the outcome you need. Please leave out credentials and confidential data. I can then clarify the scope and propose a first step."}</p><a class="button button-primary" href="{enquiry_link(page["slug"], lang)}">{contact}</a></section>'}
             <p><a href="./{"index-fr.html" if fr else "index.html"}">{"Accueil" if fr else "Main website"}</a> · <a href="./{"projets-ingenierie.html" if fr else "engineering-assets.html"}">{"Projets publics" if fr else "Public engineering projects"}</a></p>
         </article></div>
     </main>

@@ -3,6 +3,7 @@ from html import escape
 from pathlib import Path
 import json
 import re
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://www.pierrehenry.be/"
@@ -16,7 +17,9 @@ PAGES = {
         ("Expérience et preuves publiques", "J’ai travaillé sur les commandes en ligne chez Zambrero, les logiciels de santé chez Updoc et FIG Health et l’automatisation chez ANZ. Mes dépôts publics, articles, vidéos et quatre cours de génie logiciel permettent d’examiner mon travail et ma façon d’enseigner.")]),
     "work-with-me": ("conseil-ingenierie", "Conseil et missions d’ingénierie logicielle",
         "Je propose des missions ciblées de diagnostic, de réalisation et de direction technique pour les équipes produit.", [
-        ("Choisir une mission", "Un diagnostic aide à prendre une décision avant de lancer des travaux. Une mission définie aboutit à une livraison vérifiée. Un accompagnement intégré aide l’équipe à piloter l’architecture et la livraison sur une période convenue."),
+        ("Diagnostic des risques en production", "Quand une décision bloque la suite, je peux examiner le parcours utilisateur, les données et les risques. Le sprint prévoit cinq jours ouvrés et jusqu’à 15 heures, avec des priorités écrites et une transmission. Un petit prototype peut être convenu dans le périmètre."),
+        ("Réalisation définie", "Pour une mise en production, une intégration ou une correction, nous convenons des critères d’acceptation et des étapes. Je livre le code, les vérifications et les notes de transmission. Le forfait dépend du périmètre convenu."),
+        ("Accompagnement de l’équipe", "Pour piloter l’architecture et la livraison sur une période définie, nous convenons des priorités et du temps disponible. Je documente les décisions et accompagne l’équipe dans son travail."),
         ("Conditions de travail", "Je travaille depuis la Nouvelle-Zélande avec des équipes du Pacifique et à distance. Les interventions sur place nécessitent un accord sur les frais de déplacement et les conditions de travail. Le périmètre, les livrables et les honoraires sont convenus par écrit."),
         ("Préparer le premier échange", "Décrivez le produit, le problème, son impact et les contraintes. Ne transmettez pas d’identifiants ni de données confidentielles. Je pourrai préciser les accès nécessaires et proposer une première étape.")]),
     "ai-engineer": ("ingenierie-ia", "Ingénierie des produits et systèmes d’IA",
@@ -130,6 +133,12 @@ def render(source, page):
              ("case-cloud-healthcare-fr", "Étude de cas sur la santé")]
     related = "\n".join(f'<li><a href="./{s}.html">{escape(label)}</a></li>' for s, label in links)
     extra = ""
+    if source == "work-with-me":
+        extra = '''<section><h2>Voir le diagnostic des risques</h2>
+          <p><a href="./mission-risque-production.html">Consulter le périmètre du sprint et ses livrables</a>.</p></section>
+          <section><h2>Examiner des exemples</h2>
+          <p>Les études de cas présentent le contexte et les choix techniques pour <a href="./case-ordering-reliability-fr.html">la fiabilité des commandes</a> et <a href="./case-cloud-healthcare-fr.html">une plateforme de santé sur AWS</a>. Vous pouvez aussi examiner <a href="./projets-ingenierie.html">mes projets publics</a>.</p></section>
+          <section><h2>Après votre demande</h2><p>Je vous poserai les questions utiles sur l’impact, les accès et les personnes qui prennent les décisions. Si la mission convient, nous conviendrons par écrit du périmètre, des livrables, des critères d’acceptation et des honoraires avant de commencer.</p></section>'''
     if source == "index":
         extra = '''<section><h2>Expérience en production</h2>
           <p>Chez Zambrero, j’ai contribué à réduire les incidents de commande en ligne d’environ huit par semaine à zéro. Le travail portait sur AWS, le cache, SQL et l’intégration Pronto 4GL. <a href="./case-ordering-reliability-fr.html">Lire l’étude de cas</a>.</p>
@@ -148,6 +157,8 @@ def render(source, page):
     if source == "realtime-github-activity":
         extra = '<p><a href="https://github.com/pH-7">Profil GitHub et activité publique</a></p><h2>Événements récents</h2><div id="public-github-feed" aria-live="polite">Chargement de l’activité publique…</div>'
         scripts = '<script src="./static/js/github-activity-fr.js" defer></script>'
+    enquiry = "mailto:pierre@pierrehenry.dev?subject=" + quote("Demande de mission d’ingénierie")
+    enquiry += "&amp;body=" + quote("Bonjour Pierre-Henry,\n\nÉquipe ou entreprise :\nProblème et impact :\nRésultat souhaité :\nÉchéance et contraintes :\n")
     return f'''<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -194,7 +205,7 @@ def render(source, page):
   <main id="main-content">
     <header class="subpage-hero"><div class="page-width">
       <h1>{escape(title)}</h1><p class="subpage-summary">{escape(summary)}</p>
-      <a class="button button-primary" href="mailto:pierre@pierrehenry.dev?subject=Demande%20de%20mission">Discuter de votre projet</a>
+      <a class="button button-primary" href="{'./conseil-ingenierie.html' if source == 'index' else enquiry if source == 'work-with-me' else 'mailto:pierre@pierrehenry.dev?subject=Demande%20de%20mission'}">{'Voir les options de mission' if source == 'index' else 'Discuter de votre projet'}</a>
     </div></header>
     <div class="page-width service-layout bilingual-content"><article>
       {body}
