@@ -139,6 +139,26 @@ PAGES = [
     },
 ]
 
+# Questions and evidence are specific to the service a client is evaluating.
+SCOPING = {
+    "contract-engineering": {
+        "en": ("What to share before a contract", "Tell me which system or milestone needs an owner, the team’s availability, the expected duration and any onsite requirements. I’ll confirm responsibilities and capacity before quoting. Travel and accommodation require a separate agreement.", "Ordering reliability shows cross-system investigation. The healthcare case shows delivery across apps, APIs and cloud infrastructure."),
+        "fr": ("Informations utiles avant une mission", "Indiquez le système ou le jalon à prendre en charge, la disponibilité de l’équipe, la durée envisagée et les besoins sur place. Je confirme les responsabilités et la capacité avant de chiffrer. Les déplacements et le logement font l’objet d’un accord séparé.", "Le cas des commandes illustre le diagnostic entre plusieurs systèmes. Le cas santé montre la livraison d’applications, d’API et d’infrastructure cloud."),
+    },
+    "production-troubleshooting": {
+        "en": ("What to share for a diagnosis", "Include when the failure started, who is affected, a redacted error or log excerpt and recent changes. I’ll scope the investigation and agree on access before quoting. An initial hypothesis can be quick when evidence is available, but the recovery time depends on the cause.", "The ordering case describes how application, cache, SQL and cloud behaviour were investigated together."),
+        "fr": ("Informations utiles pour le diagnostic", "Indiquez le début de la panne, les utilisateurs touchés, un extrait d’erreur anonymisé et les changements récents. Je définis le diagnostic et les accès avant de chiffrer. Une première hypothèse peut être rapide si les éléments sont disponibles. Le délai de rétablissement dépend de la cause.", "Le cas des commandes décrit l’analyse conjointe de l’application, du cache, de SQL et du cloud."),
+    },
+    "cloud-infrastructure": {
+        "en": ("What to share for an infrastructure review", "Describe the environment, deployment process, failure or change you have in mind, and access restrictions. We’ll agree on the environments, checks and handover before I quote. Please share redacted details only at this stage.", "The healthcare case explains the AWS and Terraform delivery decisions and the access controls used in a sensitive workflow."),
+        "fr": ("Informations utiles pour une revue cloud", "Décrivez l’environnement, le déploiement, la panne ou le changement envisagé et les restrictions d’accès. Nous conviendrons des environnements, des vérifications et de la transmission avant le devis. Partagez uniquement des éléments anonymisés à ce stade.", "Le cas santé présente les choix AWS et Terraform ainsi que les contrôles d’accès d’un parcours sensible."),
+    },
+    "engineering-mentoring": {
+        "en": ("What to share for team training", "Tell me the team size, current experience, topics and time available. We’ll agree on a practical exercise and whether a workshop or ongoing pairing fits. The quote depends on preparation, session time and follow-up.", "The public courses and tutorials let you review how I explain engineering concepts before arranging a session."),
+        "fr": ("Informations utiles pour une formation", "Indiquez la taille de l’équipe, son expérience, les sujets et le temps disponible. Nous choisirons un exercice pratique et un atelier ou du travail en binôme. Le devis dépend de la préparation, des séances et du suivi.", "Les cours et tutoriels publics permettent de voir comment j’explique les concepts avant d’organiser une séance."),
+    },
+}
+
 def filename(page, lang):
     return page["slug"] + ("-fr" if lang == "fr" else "") + ".html"
 
@@ -152,8 +172,26 @@ def enquiry_link(slug, lang):
     }
     fr = lang == "fr"
     subject = subjects.get(slug, ("Engineering enquiry", "Demande de mission"))[int(fr)]
-    body = ("Bonjour Pierre-Henry,\n\nÉquipe ou entreprise :\nProblème et impact :\nRésultat souhaité :\nÉchéance et contraintes :\n" if fr else
-            "Hi Pierre-Henry,\n\nTeam or company:\nProblem and impact:\nDesired outcome:\nTiming and constraints:\n")
+    questions = {
+        "contract-engineering": (
+            "System or milestone:\nResponsibilities and team capacity:\nExpected duration and location:",
+            "Système ou jalon :\nResponsabilités et disponibilité de l’équipe :\nDurée et lieu envisagés :"),
+        "production-troubleshooting": (
+            "Symptoms and when they started:\nUsers affected and business impact:\nRecent changes or redacted evidence:",
+            "Symptômes et date d’apparition :\nUtilisateurs touchés et impact métier :\nChangements récents ou éléments anonymisés :"),
+        "cloud-infrastructure": (
+            "Environment and deployment process:\nProblem or planned change:\nAccess restrictions:",
+            "Environnement et déploiement :\nProblème ou changement prévu :\nRestrictions d’accès :"),
+        "engineering-mentoring": (
+            "Team size and current experience:\nSkills to develop:\nTime available:",
+            "Taille et expérience de l’équipe :\nCompétences à développer :\nTemps disponible :"),
+    }
+    detail = questions.get(slug, (
+        "Problem and impact:\nDesired outcome:\nTiming and constraints:",
+        "Problème et impact :\nRésultat souhaité :\nÉchéance et contraintes :",
+    ))[int(fr)]
+    greeting = "Bonjour Pierre-Henry,\n\nÉquipe ou entreprise :\n" if fr else "Hi Pierre-Henry,\n\nTeam or company:\n"
+    body = greeting + detail + "\n"
     return "mailto:pierre@pierrehenry.dev?subject=" + quote(subject) + "&amp;body=" + quote(body)
 
 EVIDENCE = {
@@ -226,7 +264,18 @@ def render(page, lang):
         for p, label in [(PAGES[0], services), (PAGES[1], "Diagnostic" if fr else "Troubleshooting"),
                          (PAGES[3], "Formation" if fr else "Training")]
     )
-    subject = "Demande%20de%20mission" if fr else "Engineering%20enquiry"
+    scope = SCOPING.get(page["slug"], {}).get(lang)
+    scope_section = ""
+    if scope:
+        heading, description, proof = map(escape, scope)
+        targets = EVIDENCE[page["slug"]]
+        if targets:
+            first = next(p for p in PAGES if p["slug"] == targets[0])
+            proof = f'<a href="./{filename(first, lang)}">{proof}</a>'
+        else:
+            proof = f'<a href="https://www.udemy.com/user/pierresoria/">{proof}</a>'
+        scope_section = (f"<section><h2>{heading}</h2><p>{description}</p>"
+                         f"<p>{proof}</p></section>")
     return f'''<!DOCTYPE html>
 <html lang="{"fr" if fr else "en-NZ"}">
 <head>
@@ -270,6 +319,7 @@ def render(page, lang):
         </div></header>
         <div class="page-width service-layout bilingual-content"><article>
             {sections}
+            {scope_section}
             {sources}
             {evidence_links(page["slug"], lang)}
             <h2>{"Autres missions et études de cas" if fr else "Related services and case studies"}</h2>
