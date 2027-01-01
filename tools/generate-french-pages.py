@@ -164,6 +164,11 @@ def render(source, page):
           <p>Je signale les blocages au fur et à mesure et je documente les changements de périmètre convenus avant de réaliser le travail supplémentaire.</p>
           </section>
           <section><h2>Après votre demande</h2><p>Je vous poserai les questions utiles sur l’impact, les accès et les personnes qui prennent les décisions. Si la mission convient, nous conviendrons par écrit du périmètre, des livrables, des critères d’acceptation et des honoraires avant de commencer.</p></section>'''
+    if source == "work-with-me":
+        extra += '''<section aria-labelledby="agence-title"><h2 id="agence-title">Renfort technique pour les agences</h2>
+          <p>Si votre agence ou cabinet de conseil manque de capacité sur une livraison, je peux prendre en charge un périmètre backend, cloud ou intégration IA. Nous convenons du responsable de la relation client et du circuit de décision avant de commencer.</p>
+          <p>Indiquez le jalon, les technologies, le temps disponible et les contraintes de transmission. Je pourrai proposer un plan avec critères d’acceptation, points d’avancement écrits et transmission.</p>
+          <p><a class="button button-primary" href="mailto:pierre@pierrehenry.dev?subject=Partenariat%20technique%20agence">Discuter d’une mission en agence</a></p></section>'''
     if source == "production-risk-sprint":
         extra = '''<section id="mobile"><h2>Diagnostic d’une application mobile</h2>
           <p>Pour une application iOS ou Android existante, choisissons un parcours important, comme l’inscription, la réservation ou le paiement. Je le suis depuis l’application jusqu’aux API et au déploiement.</p>
