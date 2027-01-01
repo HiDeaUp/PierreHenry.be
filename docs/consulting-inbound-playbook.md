@@ -66,6 +66,31 @@ Pierre-Henry
 
 The dedicated page will not create demand by itself. Link it from useful technical posts, relevant case studies, a LinkedIn Featured entry and thoughtful referrals when appropriate. Publish only claims supported by public work or the CV. Track qualified enquiries and signed proposals rather than raw page views.
 
+## 2027 acquisition and review
+
+Lead with a specific problem and a relevant example of the work. Use the English and French service pages for the reader's language. The contractor page links to the ordering and healthcare cases and to the agency collaboration details. The troubleshooting and mentoring pages cover separate needs.
+
+1. Each week, choose one real engineering problem from public work. Share a short practical observation and the matching case or service page on Bluesky. Alternate languages when the audience fits. Avoid repeating the same post or promising a fixed recovery time.
+2. Check SEEK contract listings and Hays Technology in New Zealand and Australia for relevant work. For New Caledonia, check the government-backed emploi.nc platform. Review location, work rights, contract type and travel funding before applying.
+3. Consider Malt for French-speaking buyers and agencies. Malt lists New Zealand among its open countries, but registration requires an eligible registered business and the appropriate documents. Check current eligibility and fees before using it. Keep profile descriptions unchanged.
+4. Use public GitHub work, courses and tutorials as evidence where relevant. For an agency enquiry, clarify the milestone, capacity, client communication and handover. Keep pricing specific to the agreed scope.
+5. Review enquiries weekly and compare qualified conversations, proposals and wins by source. Where available, use Search Console and Bing Webmaster Tools to inspect queries and indexing. Treat impressions and clicks as discovery signals, not proof of a contract. Keep contact details in a private tracker.
+
+Prefer manual, relevant outreach over automated connection requests. Do not automate LinkedIn activity with unauthorized tools. Leave LinkedIn posting and all profile descriptions unchanged unless explicitly requested. Avoid adding location pages that merely repeat the same service copy.
+
+### Reference guidance
+
+- [Google Search guidance for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- [Bing Webmaster Guidelines](https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a)
+- [OpenAI crawler guidance](https://developers.openai.com/api/docs/bots)
+- [Malt guidance on international registration](https://help.malt.com/hc/en-150/articles/29511599491090-How-do-I-register-on-Malt-from-abroad)
+- [Malt guidance on presenting relevant skills and evidence](https://www.malt.com/en-gb/resources/article/how-to-create-a-great-malt-profile)
+- [LinkedIn guidance on automated activity](https://www.linkedin.com/help/linkedin/answer/a1340567)
+- [New Caledonia's introduction to emploi.nc](https://gouv.nc/actualites/13-03-2026/emploinc-une-plateforme-unique-pour-lemploi-en-nouvelle-caledonie)
+- [SEEK New Zealand contract developer listings](https://nz.seek.com/software-developer-jobs/contract-temp)
+- [SEEK Australia contract developer listings](https://au.seek.com/software-developer-jobs/contract-temp)
+- [Hays New Zealand](https://www.hays.net.nz/)
+
 ## Operational limitations
 
 The live enquiry CTA currently opens a prefilled email. It does not submit a form, store contact details, book meetings, automatically follow up, process payments or confirm availability. Avoid claiming any of those capabilities. Review site changes before publishing. Ensure NZ work rights permit the intended paid engagement before entering an independent consulting agreement.
