@@ -111,11 +111,11 @@ Engineering projects and consulting assets: https://www.pierrehenry.be/engineeri
 
 ## Selected experience
 
-- Financial services: built internal security-team tools and workflow automation at ANZ, using Node.js and React in a regulated environment.
-- Food tech: led online-ordering engineering and delivery integrations at Zambrero, with experience in React Native, Node.js, TypeScript, AWS and database reliability.
-- Enterprise SaaS: built frontend and backend product functionality at Sine/Honeywell using React, Node.js and TypeScript, and helped improve Cypress test automation practices.
-- Health software: delivered telehealth mobile and web features at Updoc; later worked across healthcare applications, APIs and patient-facing products at FIG Health in Sydney.
-- New Zealand product engineering: built PHP/Symfony and JavaScript web applications and APIs using PostgreSQL at Eyemagnet.
+- Financial services: built internal security-team tools and workflow automation in financial services, using Node.js and React in a regulated environment.
+- Food tech: led online-ordering engineering and delivery integrations for a food technology platform, with experience in React Native, Node.js, TypeScript, AWS and database reliability.
+- Enterprise SaaS: built frontend and backend product functionality for an enterprise SaaS product using React, Node.js and TypeScript, and helped improve Cypress test automation practices.
+- Health software: delivered telehealth mobile and web features, and worked across healthcare applications, APIs and patient-facing products.
+- New Zealand product engineering: built PHP/Symfony and JavaScript web applications and APIs using PostgreSQL for New Zealand businesses.
 - Founder: built Lifyzer across food data, backend services and mobile applications; also created the MealSnap food-analysis app.
 
 ## AI engineering evidence
