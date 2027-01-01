@@ -173,10 +173,18 @@ def enquiry_link(slug, lang):
         "production-troubleshooting": ("Production troubleshooting enquiry", "Demande de diagnostic en production"),
         "cloud-infrastructure": ("AWS and Terraform enquiry", "Demande AWS et Terraform"),
         "engineering-mentoring": ("Team training enquiry", "Demande de formation d’équipe"),
+        "case-ordering-reliability": ("Ordering reliability enquiry", "Demande sur la fiabilité des commandes"),
+        "case-cloud-healthcare": ("Healthcare architecture enquiry", "Demande sur une architecture de santé"),
     }
     fr = lang == "fr"
     subject = subjects.get(slug, ("Engineering enquiry", "Demande de mission"))[int(fr)]
     questions = {
+        "case-ordering-reliability": (
+            "Affected ordering journey and symptoms:\nWhen failures occur and who is affected:\nChecks already completed:",
+            "Parcours de commande et symptômes :\nFréquence et utilisateurs touchés :\nVérifications déjà effectuées :"),
+        "case-cloud-healthcare": (
+            "Product and workflow to review:\nAccess or audit requirements:\nDecision needed and timing:",
+            "Produit et parcours à examiner :\nContraintes d’accès ou d’audit :\nDécision attendue et échéance :"),
         "contract-engineering": (
             "System or milestone:\nResponsibilities and team capacity:\nExpected duration and location:",
             "Système ou jalon :\nResponsabilités et disponibilité de l’équipe :\nDurée et lieu envisagés :"),
