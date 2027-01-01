@@ -281,13 +281,27 @@ def render(page, lang):
     if scope:
         heading, description, proof = map(escape, scope)
         targets = EVIDENCE[page["slug"]]
-        if targets:
+        if page["slug"] == "contract-engineering":
+            ordering = "Lire le cas sur la fiabilité des commandes" if fr else "Read the ordering reliability case"
+            healthcare = "Lire le cas sur la plateforme de santé" if fr else "Read the healthcare platform case"
+            proof = (f'<a href="./case-ordering-reliability{"-fr" if fr else ""}.html">{ordering}</a> · '
+                     f'<a href="./case-cloud-healthcare{"-fr" if fr else ""}.html">{healthcare}</a>')
+        elif targets:
             first = next(p for p in PAGES if p["slug"] == targets[0])
             proof = f'<a href="./{filename(first, lang)}">{proof}</a>'
         else:
             proof = f'<a href="https://www.udemy.com/user/pierresoria/">{proof}</a>'
         scope_section = (f"<section><h2>{heading}</h2><p>{description}</p>"
                          f"<p>{proof}</p></section>")
+    partner_section = ""
+    if page["slug"] == "contract-engineering":
+        heading = "Pour les agences et cabinets" if fr else "For agencies and consultancies"
+        description = ("Pour renforcer une équipe sur une livraison client, consultez les modalités de collaboration."
+                       if fr else "If you need extra engineering capacity for a client delivery, see how I work with agencies.")
+        label = "Voir la collaboration en agence" if fr else "See agency collaboration details"
+        target = "conseil-ingenierie.html#agence-title" if fr else "work-with-me.html#agency-title"
+        partner_section = (f'<section><h2>{heading}</h2><p>{description} '
+                           f'<a href="./{target}">{label}</a>.</p></section>')
     return f'''<!DOCTYPE html>
 <html lang="{"fr" if fr else "en-NZ"}">
 <head>
@@ -332,6 +346,7 @@ def render(page, lang):
         <div class="page-width service-layout bilingual-content"><article>
             {sections}
             {scope_section}
+            {partner_section}
             {sources}
             {evidence_links(page["slug"], lang)}
             <h2>{"Autres missions et études de cas" if fr else "Related services and case studies"}</h2>
