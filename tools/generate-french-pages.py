@@ -147,7 +147,7 @@ def render(source, page):
     extra = ""
     if source == "work-with-me":
         extra = '''<section><h2>Voir le diagnostic des risques</h2>
-          <p><a href="./mission-risque-production.html">Consulter le périmètre du sprint et ses livrables</a>.</p></section>
+          <p><a href="./mission-risque-production.html">Consulter le périmètre du sprint et ses livrables</a>. Pour une application iOS ou Android existante, le <a href="./mission-risque-production.html#mobile">diagnostic mobile</a> suit un parcours jusqu’aux API et au déploiement.</p></section>
           <section><h2>Examiner des exemples</h2>
           <p>Les études de cas présentent le contexte et les choix techniques pour <a href="./case-ordering-reliability-fr.html">la fiabilité des commandes</a> et <a href="./case-cloud-healthcare-fr.html">une plateforme de santé sur AWS</a>. Vous pouvez aussi examiner <a href="./projets-ingenierie.html">mes projets publics</a>.</p></section>
           <section><h2>Choisir une première étape</h2>
@@ -164,6 +164,13 @@ def render(source, page):
           <p>Je signale les blocages au fur et à mesure et je documente les changements de périmètre convenus avant de réaliser le travail supplémentaire.</p>
           </section>
           <section><h2>Après votre demande</h2><p>Je vous poserai les questions utiles sur l’impact, les accès et les personnes qui prennent les décisions. Si la mission convient, nous conviendrons par écrit du périmètre, des livrables, des critères d’acceptation et des honoraires avant de commencer.</p></section>'''
+    if source == "production-risk-sprint":
+        extra = '''<section id="mobile"><h2>Diagnostic d’une application mobile</h2>
+          <p>Pour une application iOS ou Android existante, choisissons un parcours important, comme l’inscription, la réservation ou le paiement. Je le suis depuis l’application jusqu’aux API et au déploiement.</p>
+          <h3>Ce que j’examine</h3><p>Les erreurs et ralentissements observés, les dépendances, les tests et les contraintes de livraison sur les plateformes convenues.</p>
+          <h3>Ce que vous recevez</h3><p>Une synthèse des éléments vérifiés, une carte du parcours et des corrections classées par impact et effort. Un petit correctif peut être convenu dans la limite des quinze heures.</p>
+          <p>Le diagnostic prévoit cinq jours ouvrés après mise à disposition des accès convenus. Le devis fixe le périmètre et le prix. Pour commencer, indiquez le lien public de l’application, le parcours concerné et le résultat souhaité.</p>
+          <p><a class="button button-primary" href="mailto:pierre@pierrehenry.dev?subject=Diagnostic%20application%20mobile">Demander un devis pour le diagnostic mobile</a></p></section>'''
     if source == "index":
         extra = '''<section><h2>Expérience en production</h2>
           <p>Chez Zambrero, j’ai contribué à réduire les incidents de commande en ligne d’environ huit par semaine à zéro. Le travail portait sur AWS, le cache, SQL et l’intégration Pronto 4GL. <a href="./case-ordering-reliability-fr.html">Lire l’étude de cas</a>.</p>
