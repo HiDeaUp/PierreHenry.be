@@ -45,3 +45,9 @@ For freelance software engineering, consulting, technical leadership or AI integ
 Edit the two HTML sources in [tools/professional-pdfs](./tools/professional-pdfs/). The print stylesheet uses the site's colours and typography, and both sources use the existing portrait. The downloads are two A4 pages each.
 
 Regenerate both PDFs with `bash tools/professional-pdfs/render.sh`. The script uses Chrome and Python 3. Set `CHROME_BIN` if Chrome or Chromium is installed outside the default macOS path. Review both pages of each PDF before committing the sources and regenerated downloads in `static/pdf/`.
+
+## Publication checks
+
+Only the reviewed public Markdown files listed in `tools/check-publication-boundary.py` may be tracked. Keep working notes and client material outside the published tree.
+
+Enable the local checks in a new checkout with `git config core.hooksPath .githooks`. Run `python3 tools/check-publication-boundary.py` to check the index. GitHub Actions also checks publication paths in incoming commits. Review the contents of public files before publishing, as path checks cannot detect confidential text inside an approved file.

@@ -1,0 +1,2 @@
+#!/bin/sh
+exec python3 tools/check-publication-boundary.py --pre-push "$1"
