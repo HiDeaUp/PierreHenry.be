@@ -169,6 +169,9 @@ def render(source, page):
           <p>Si votre agence ou cabinet de conseil manque de capacité sur une livraison, je peux prendre en charge un périmètre backend, cloud ou intégration IA. Nous convenons du responsable de la relation client et du circuit de décision avant de commencer.</p>
           <p>Indiquez le jalon, les technologies, le temps disponible et les contraintes de transmission. Je pourrai proposer un plan avec critères d’acceptation, points d’avancement écrits et transmission.</p>
           <p><a class="button button-primary" href="mailto:pierre@pierrehenry.dev?subject=Partenariat%20technique%20agence">Discuter d’une mission en agence</a></p></section>'''
+        extra += '''\n          <section aria-labelledby="mise-en-relation-title"><h2 id="mise-en-relation-title">Une équipe a besoin de renfort ?</h2>
+          <p>Si vous connaissez une équipe dont la livraison est bloquée ou qui rencontre un incident en production, vous pouvez transmettre cette page à la personne responsable. Le <a href="./hiring-software-contractor-fr.html">guide de recrutement</a> explique quoi préparer et <a href="./case-ordering-reliability-fr.html">l’étude sur les commandes</a> présente une investigation concrète.</p>
+          <p><a href="mailto:?subject=Conseil%20en%20ing%C3%A9nierie&amp;body=https%3A%2F%2Fwww.pierrehenry.be%2Fconseil-ingenierie.html">Partager la page par e-mail</a></p></section>'''
         extra += '''\n          <section><h2>Préparer une mission d’ingénierie</h2>
           <p>Vous cherchez un renfort pour une livraison bloquée ? <a href="./hiring-software-contractor-fr.html">Ce guide explique comment cadrer le besoin et vérifier les éléments techniques</a>.</p></section>'''
     if source == "production-risk-sprint":
